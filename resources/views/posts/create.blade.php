@@ -3,10 +3,9 @@
 @section('content')
     <h1>Create New Post</h1>
 
-    {{-- Display Validation Errors --}}
     @if ($errors->any())
         <div style="color: red; margin-bottom: 15px;">
-            <strong>Whoops! Something went wrong.</strong>
+            <strong>Something went wrong.</strong>
             <ul>
                 @foreach ($errors->all() as $error)
                     <li>{{ $error }}</li>
@@ -16,7 +15,7 @@
     @endif
 
     <form action="{{ route('posts.store') }}" method="POST">
-        @csrf {{-- CSRF Token is required for security --}}
+        @csrf
 
         <div class="form-group">
             <label for="title">Title:</label>

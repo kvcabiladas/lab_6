@@ -11,9 +11,9 @@
     <style>
         :root {
             --primary-color: #06402b;
-            --secondary-color: #34495e; /* Darker grey for secondary actions/text */
-            --accent-color: #f39c12;   /* A subtle gold for highlights if needed */
-            --background-light: #ecf0f1; /* Light grey background */
+            --secondary-color: #34495e; 
+            --accent-color: #f39c12;   
+            --background-light: #ecf0f1; 
             --text-dark: #2c3e50;
             --text-light: #ffffff;
             --border-light: #bdc3c7;
@@ -24,7 +24,6 @@
         }
 
         body {
-            /* Use "Montserrat" font */
             font-family: 'Montserrat', sans-serif;
             line-height: 1.6;
             margin: 0;
@@ -72,16 +71,12 @@
             transition: background-color 0.3s ease, transform 0.2s ease;
             font-size: 0.95em;
 
-            /* --- THIS IS THE FIX --- */
-            /* Force buttons to inherit the correct font */
             font-family: 'Montserrat', sans-serif; 
-            /* Standardize line height to prevent height differences */
             line-height: 1.4; 
-            /* ----------------------- */
         }
 
         .btn:hover {
-            background-color: #053322; /* Slightly darker primary */
+            background-color: #053322; 
             text-decoration: none;
             transform: translateY(-1px);
         }
@@ -91,11 +86,11 @@
         }
 
         .btn-secondary:hover {
-            background-color: #2c3e50; /* Slightly darker secondary */
+            background-color: #2c3e50; 
         }
 
         .btn-danger {
-            background-color: #e74c3c; /* A standard red for danger actions */
+            background-color: #e74c3c; 
         }
 
         .btn-danger:hover {
@@ -115,20 +110,20 @@
 
         .form-group input,
         .form-group textarea {
-            width: calc(100% - 22px); /* Account for padding and border */
+            width: calc(100% - 22px); 
             padding: 12px;
             border: 1px solid var(--border-light);
             border-radius: 8px;
             font-size: 1em;
             color: var(--text-dark);
-            box-sizing: border-box; /* Include padding and border in the element's total width and height */
+            box-sizing: border-box; 
             transition: border-color 0.3s ease, box-shadow 0.3s ease;
         }
 
         .form-group input:focus,
         .form-group textarea:focus {
             border-color: var(--primary-color);
-            box-shadow: 0 0 0 3px rgba(6, 64, 43, 0.2); /* Light primary glow */
+            box-shadow: 0 0 0 3px rgba(6, 64, 43, 0.2); 
             outline: none;
         }
 
@@ -145,7 +140,7 @@
             border: 1px solid #c3e6cb;
         }
 
-        .alert-danger, .error-message { /* For validation errors */
+        .alert-danger, .error-message { 
             color: var(--error-text);
             background-color: var(--error-bg);
             border: 1px solid #f5c6cb;
@@ -180,37 +175,35 @@
 
         .post-actions {
             margin-top: 15px;
-            display: flex; /* Use flexbox for button alignment */
-            gap: 10px; /* Space between buttons */
+            display: flex; 
+            gap: 10px; 
             align-items: center;
         }
 
-        /* This is the rule for same-sized width */
+        
         .post-actions .btn {
-            width: 85px; /* Sets a fixed width */
-            text-align: center; /* Ensures text is centered */
-            box-sizing: border-box; /* Ensures padding is included in the width */
+            width: 85px; 
+            text-align: center; 
+            box-sizing: border-box; 
         }
 
         .post-actions form {
-            margin: 0; /* Reset form margin */
+            margin: 0; 
         }
 
         small {
             color: var(--secondary-color);
             font-size: 0.85em;
-            display: block; /* Ensures each small tag gets its own line */
+            display: block; 
             margin-bottom: 5px;
         }
 
-        /* Specific styles for single post page */
         .single-post p {
             font-size: 1.1em;
             line-height: 1.8;
             margin-bottom: 30px;
         }
 
-        /* Adjust button group for single post */
         .single-post-actions {
             margin-top: 30px;
             display: flex;
@@ -220,14 +213,12 @@
 </head>
 <body>
     <div class="container">
-        {{-- Check for a success message in the session --}}
         @if (session('success'))
             <div class="alert alert-success">
                 {{ session('success') }}
             </div>
         @endif
 
-        {{-- This is where the content from other pages will go --}}
         @yield('content')
     </div>
 </body>

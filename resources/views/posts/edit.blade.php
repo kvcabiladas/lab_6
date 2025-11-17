@@ -3,10 +3,9 @@
 @section('content')
     <h1>Edit Post</h1>
 
-    {{-- Display Validation Errors --}}
     @if ($errors->any())
         <div style="color: red; margin-bottom: 15px;">
-            <strong>Whoops! Something went wrong.</strong>
+            <strong>Something went wrong.</strong>
             <ul>
                 @foreach ($errors->all() as $error)
                     <li>{{ $error }}</li>
@@ -16,8 +15,8 @@
     @endif
 
     <form action="{{ route('posts.update', $post) }}" method="POST">
-        @csrf {{-- CSRF Token --}}
-        @method('PUT') {{-- Method Spoofing for UPDATE --}}
+        @csrf 
+        @method('PUT') 
 
         <div class="form-group">
             <label for="title">Title:</label>
